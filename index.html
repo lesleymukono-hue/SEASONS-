@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEASONS | Season 01</title>
+  <meta name="description" content="SEASONS — a uniform for every season. Explore the SEASONS Shop Collection, select your size, and order directly via WhatsApp." />
+  <meta name="theme-color" content="#F5F5F3" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bone: '#F5F5F3',
+            concrete: '#EAE8E3',
+            stone: '#DCDAD3',
+            ink: '#111111',
+            muted: '#6E6D68',
+            earth: '#8A7E72',
+            onyx: '#1C1C1C',
+            sand: '#C9B99F',
+            rust: '#8C4A32'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          },
+          letterSpacing: {
+            'ultra': '0.22em',
+            'editorial': '0.14em'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #474743; }
+    ::-webkit-scrollbar-thumb { background: #111111; }
+    .studio-backdrop {
+      background:
+        radial-gradient(circle at 68% 35%, rgba(255, 255, 255, 0.25) 0%, rgba(17, 17, 17, 0.72) 72%),
+        linear-gradient(180deg, #3A3936 0%, #1E1D1B 60%, #111111 100%);
+    }
+    .grain-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+    /* Hero slideshow styles */
+    .slides {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      pointer-events: none;
+    }
+    .slides.active {
+      opacity: 1;
+    }
+    .slides img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: grayscale(100%) brightness(0.5);
+    }
+    /* Dual hero logo styles */
+    .hero-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 1rem 0;
+    }
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .logo-container .logo {
+      height: 5.5rem;
+      width: auto;
+      object-fit: contain;
+      border-radius: 2px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    @media (min-width: 640px) {
+      .logo-container .logo { height: 7.5rem; }
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    }
+    @media (min-width: 1024px) {
+      .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    }
+    .card {
+      background: #EAE8E3;
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(17, 17, 17, .08);
+    }
+    .image-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #DCDAD3;
+    }
+    .product-image {
+      width: 100%;
+      height: 18rem;
+      object-fit: contain;
+      object-position: center;
+      padding: .8rem;
+      background: #DCDAD3;
+      cursor: pointer;
+      transition: transform .45s ease, background .3s ease;
+    }
+    @media (min-width: 640px) {
+      .product-image { height: 22rem; }
+    }
+    .card:hover .product-image {
+      transform: scale(1.025);
+      background: #EAE8E3;
+    }
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(17, 17, 17, .2);
+      border-radius: 50%;
+      background: #F5F5F3;
+      color: #111111;
+      font-size: 19px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .card-content { padding: 0.7rem; }
+    .card-content h3 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      color: #111111;
+    }
+    .card-content p {
+      font-size: 0.68rem;
+      color: #6E6D68;
+      margin-top: 0.2rem;
+    }
+    .card-content .price {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: #111111;
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+    .size-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.25rem;
+      margin-top: 0.5rem;
+    }
+    .size-btn {
+      padding: 0.25rem 0.15rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #F5F5F3;
+      color: #111111;
+      border: 1px solid rgba(17, 17, 17, 0.2);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .size-btn:hover { border-color: #111111; }
+    .size-btn.active {
+      background: #111111;
+      color: #F5F5F3;
+      border-color: #111111;
+      font-weight: 700;
+    }
+    .add-cart {
+      margin-top: 0.45rem;
+      width: 100%;
+      padding: 0.42rem 0.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      color: #111111;
+      border: 1px solid rgba(17, 17, 17, 0.25);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .add-cart:hover {
+      background: #111111;
+      color: #F5F5F3;
+    }
+    .announcement {
+      background: #111111;
+      color: #F5F5F3;
+      padding: 9px 12px;
+      text-align: center;
+      font: 10px 'Space Mono', monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .lookbook-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    }
+    .lookbook-grid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      background: #DCDAD3;
+      cursor: pointer;
+    }
+    .field {
+      width: 100%;
+      background: #F5F5F3;
+      border: 1px solid rgba(17, 17, 17, .25);
+      padding: 11px 12px;
+      font: 11px 'Space Mono', monospace;
+      color: #111111;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.625rem 1rem;
+      border-radius: 2px;
+      font-weight: 700;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .social-whatsapp {
+      background: #25D366;
+      color: #111111;
+      border: 1px solid #1DA851;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+    }
+    .social-tiktok {
+      background: #111111;
+      color: #FFFFFF;
+      border: 1px solid #111111;
+      box-shadow: -3px 0 0 #25F4EE, 3px 0 0 #FE2C55;
+    }
+    .social-instagram {
+      background: linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 80%, #515BD4 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(17, 17, 17, 0.15);
+      box-shadow: 0 6px 16px rgba(221, 42, 123, 0.25);
+    }
+    .newsletter {
+      background: #111111;
+      color: #F5F5F3;
+      padding: 4rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(17, 17, 17, .12);
+    }
+    .newsletter-btn {
+      padding: 11px 22px;
+      background: #F5F5F3;
+      color: #111111;
+      border: 1px solid #F5F5F3;
+      font: 700 11px 'Space Mono', monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .newsletter-btn:hover {
+      background: #C9B99F;
+      border-color: #C9B99F;
+      color: #111111;
+    }
+    .filter-btn[aria-pressed="true"] { background: #111111; color: #F5F5F3; }
+    .bag-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #F5F5F3;
+      border-left: 1px solid rgba(17, 17, 17, 0.15);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      transition: right .35s ease;
+    }
+    .bag-drawer.active { right: 0; }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.88);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.active { display: flex; }
+  </style>
+</head>
+<body class="bg-bone text-ink font-sans antialiased selection:bg-ink selection:text-bone overflow-x-hidden">
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-ink text-bone px-5 py-3 text-[11px] font-mono tracking-editorial uppercase opacity-0 pointer-events-none transition-all duration-300 shadow-lg rounded-[2px]">
+    ITEM ADDED TO BAG
+  </div>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement">SEASONS — SEASON 01 / 🚚FREE DELIVERY ON ORDERS OVER $50 •SHOP TODAY•</div>
+
+  <!-- STICKY MINIMALIST NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-bone border-b border-ink/20 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 text-sm sm:text-base font-bold tracking-ultra uppercase text-ink hover:opacity-75 transition-opacity whitespace-nowrap shrink-0">
+        <img
+          src="images/whitelogo.jpg"
+          alt="SEASONS Logo"
+          class="h-7 w-auto object-contain bg-ink p-0.5 rounded-[2px]"
+          onerror="this.style.display='none';"
+        />
+        <span>SEASONS</span>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 text-[11px] font-mono font-semibold tracking-editorial uppercase text-ink">
+        <a href="#collection" class="whitespace-nowrap hover:underline underline-offset-4">SHOP</a>
+        <a href="#lookbook" class="whitespace-nowrap hover:underline underline-offset-4">LOOKBOOK</a>
+        <a href="#chronology" class="whitespace-nowrap hover:underline underline-offset-4">CHRONOLOGY</a>
+        <a href="#story" class="whitespace-nowrap hover:underline underline-offset-4">STORY</a>
+        <a href="#contact" class="whitespace-nowrap hover:underline underline-offset-4">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center space-x-4 sm:space-x-6 text-[11px] font-mono font-semibold tracking-editorial uppercase text-ink shrink-0">
+        <button id="openSearchBtn" type="button" class="py-2 whitespace-nowrap hover:opacity-65 transition-opacity cursor-pointer" aria-label="Open Search">
+          SEARCH
+        </button>
+        <button id="openBagBtn" type="button" class="py-2 whitespace-nowrap hover:opacity-65 transition-opacity cursor-pointer flex items-center gap-1" aria-label="Open Shopping Bag">
+          <span>BAG</span>
+          <span id="bagCount">(0)</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden py-2 px-2.5 border border-ink/25 bg-concrete rounded-[2px] whitespace-nowrap hover:bg-stone transition-colors" aria-label="Menu">
+          MENU
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-concrete border-t border-ink/15 px-6 py-5 space-y-4 text-xs font-mono tracking-editorial uppercase text-ink">
+      <a href="#collection" class="block py-1 mobile-nav-link">SHOP</a>
+      <a href="#lookbook" class="block py-1 mobile-nav-link">LOOKBOOK</a>
+      <a href="#chronology" class="block py-1 mobile-nav-link">CHRONOLOGY</a>
+      <a href="#story" class="block py-1 mobile-nav-link">STORY</a>
+      <a href="#contact" class="block py-1 mobile-nav-link">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN HERO SECTION -->
+  <section class="relative w-full h-[88vh] min-h-[560px] studio-backdrop text-bone flex flex-col justify-between overflow-hidden">
+    <!-- BACKGROUND SLIDESHOW -->
+    <div class="slides active">
+      <img src="images/hero1.jpg" alt="Hero 1" onerror="this.src='images/DSGNNN.jpeg';" />
+    </div>
+    <div class="slides">
+      <img src="images/hero2.jpg" alt="Hero 2" onerror="this.style.display='none';" />
+    </div>
+    <div class="slides">
+      <img src="images/hero3.jpg" alt="Hero 3" onerror="this.style.display='none';" />
+    </div>
+
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: linear-gradient(180deg, rgba(17,17,17,0.45) 0%, rgba(17,17,17,0.22) 45%, rgba(17,17,17,0.85) 100%);"
+    ></div>
+    <div class="absolute inset-0 grain-overlay pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-8 pt-6 flex justify-between items-center text-[10px] font-mono tracking-editorial uppercase text-bone/75">
+      <span>CAMPAIGN // S01-2026</span>
+      <span class="hidden sm:inline">SEASONS — STUDIO 01</span>
+      <span>LOOK 00 / 12</span>
+    </div>
+
+    <!-- CENTERED DUAL HERO LOGOS -->
+    <div class="hero-header flex-1">
+      <div class="logo-container">
+        <img src="images/blacklogo.jpg" class="logo" alt="SEASONS Black Logo" onerror="this.style.display='none';" />
+        <img src="images/whitelogo.jpg" class="logo" alt="SEASONS White Logo" onerror="this.style.display='none';" />
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-[1600px] w-full mx-auto px-4 sm:px-8 pb-10 sm:pb-16 text-center md:text-left">
+      <div class="max-w-2xl mx-auto md:mx-0 space-y-4">
+        <p class="text-[11px] font-mono tracking-ultra uppercase text-sand">
+          AVAILABLE NOW — LIMITED PRODUCTION RUN
+        </p>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-editorial uppercase leading-[1.08] text-bone">
+          SEASONS 01:<br />JUST LIKE SEASONS..LIFE CHANGES 
+        </h1>
+        <div class="pt-3">
+          <a href="#collection" class="inline-block bg-bone text-ink px-7 py-3.5 text-[11px] font-mono font-bold tracking-ultra uppercase hover:bg-sand hover:text-ink transition-colors rounded-[2px]">
+            SHOP COLLECTION
+          </a>
+          <a href="#lookbook" class="inline-block border border-bone/70 text-bone px-7 py-3.5 ml-2 mt-2 text-[11px] font-mono tracking-ultra uppercase hover:bg-bone hover:text-ink transition-colors">
+            VIEW LOOKBOOK
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT GRID: SEASONS SHOP COLLECTION -->
+  <main id="collection" class="max-w-[1600px] mx-auto px-4 sm:px-8 py-14 sm:py-20 space-y-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-ink/10 gap-4">
+      <div>
+        <span class="text-[10px] font-mono tracking-ultra uppercase text-muted block mb-1">DROP 01 // READY TO WEAR</span>
+        <h2 class="text-xl sm:text-2xl font-medium tracking-editorial uppercase">SEASONS SHOP COLLECTION (12)</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono tracking-editorial uppercase">
+        <button type="button" data-filter="ALL" aria-pressed="true" class="filter-btn bg-ink text-bone px-3 py-1.5 rounded-[2px] transition-colors cursor-pointer">ALL (12)</button>
+        <button type="button" data-filter="SHOP" aria-pressed="false" class="filter-btn bg-concrete text-ink hover:bg-stone px-3 py-1.5 rounded-[2px] transition-colors cursor-pointer">SEASONS SHOP (12)</button>
+        <label class="sr-only" for="sortProducts">Sort products</label>
+        <select id="sortProducts" class="bg-concrete text-ink px-3 py-1.5 border border-ink/15 rounded-[2px] text-[10px] font-mono uppercase">
+          <option value="default">FEATURED</option>
+          <option value="price-low">PRICE: LOW TO HIGH</option>
+          <option value="price-high">PRICE: HIGH TO LOW</option>
+          <option value="name">NAME: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productGrid" class="products"></div>
+  </main>
+
+  <!-- LOOKBOOK & COMMUNITY GALLERY -->
+  <section id="lookbook" class="max-w-[1600px] mx-auto px-4 sm:px-8 py-14 border-t border-ink/10">
+    <div class="mb-8">
+      <span class="text-[10px] font-mono tracking-ultra uppercase text-muted block mb-1">SEASONS COMMUNITY</span>
+      <h2 class="text-xl sm:text-2xl font-medium tracking-editorial uppercase">LOOKBOOK</h2>
+    </div>
+    <div id="lookbookGrid" class="lookbook-grid"></div>
+  </section>
+
+  <!-- DROP CHRONOLOGY -->
+  <section id="chronology" class="max-w-[1600px] mx-auto px-4 sm:px-8 py-16 border-t border-ink/10">
+    <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ink/10 pb-5">
+      <div>
+        <span class="text-[10px] font-mono tracking-ultra uppercase text-muted block mb-1">RELEASE HISTORY // TIMELINE</span>
+        <h2 class="text-xl sm:text-2xl font-medium tracking-editorial uppercase">DROP CHRONOLOGY</h2>
+      </div>
+      <span class="text-[10px] font-mono uppercase text-muted">LATEST → FIRST</span>
+    </div>
+
+    <div class="relative border-l border-ink/25 ml-2 sm:ml-4 space-y-10 pl-6 sm:pl-10">
+
+      <!-- DROP 04 -->
+      <div class="relative">
+        <span class="absolute -left-[31px] sm:-left-[47px] top-1 w-3 h-3 rounded-full bg-ink border-2 border-bone"></span>
+        <div class="bg-concrete border border-ink/12 rounded-[2px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono uppercase">
+              <span class="bg-ink text-bone px-2 py-0.5 font-bold">DROP 04</span>
+              <span class="text-muted">DECEMBER 2026</span>
+              <span class="text-rust font-bold">● LIVE NOW</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold uppercase tracking-editorial">Season 01: Core Collection</h3>
+            <p class="text-xs sm:text-sm text-muted">12-piece lineup featuring Crop Tops, Boys &amp; Girls Open Season Tees, SEASONS Jersey, Black Shadow Hoodie, and BAADDAY Outfit.</p>
+          </div>
+          <a href="#collection" class="shrink-0 inline-block border border-ink px-4 py-2 font-mono text-[10px] tracking-editorial uppercase hover:bg-ink hover:text-bone transition-colors text-center">
+            Shop Drop
+          </a>
+        </div>
+      </div>
+
+      <!-- DROP 03 -->
+      <div class="relative">
+        <span class="absolute -left-[31px] sm:-left-[47px] top-1 w-3 h-3 rounded-full bg-stone border-2 border-ink"></span>
+        <div class="bg-concrete border border-ink/12 rounded-[2px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono uppercase">
+              <span class="border border-ink/30 px-2 py-0.5 font-bold">DROP 03</span>
+              <span class="text-muted">WINTER 2026</span>
+              <span class="text-muted">ARCHIVE</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold uppercase tracking-editorial">Shadow Hoodie &amp; Outerwear</h3>
+            <p class="text-xs sm:text-sm text-muted">Heavyweight Black Shadow Hoodies and cold-weather essentials built for winter layering.</p>
+          </div>
+          <a href="#lookbook" class="shrink-0 inline-block border border-ink/30 px-4 py-2 font-mono text-[10px] tracking-editorial uppercase hover:bg-ink hover:text-bone transition-colors text-center">
+            View Lookbook
+          </a>
+        </div>
+      </div>
+
+      <!-- DROP 02 -->
+      <div class="relative">
+        <span class="absolute -left-[31px] sm:-left-[47px] top-1 w-3 h-3 rounded-full bg-stone border-2 border-ink"></span>
+        <div class="bg-concrete border border-ink/12 rounded-[2px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono uppercase">
+              <span class="border border-ink/30 px-2 py-0.5 font-bold">DROP 02</span>
+              <span class="text-muted">AUTUMN 2026</span>
+              <span class="text-muted">ARCHIVE</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold uppercase tracking-editorial">Open Season Tees &amp; Jerseys</h3>
+            <p class="text-xs sm:text-sm text-muted">Monochrome black and white graphic tees alongside the signature SEASONS Jersey.</p>
+          </div>
+          <a href="#lookbook" class="shrink-0 inline-block border border-ink/30 px-4 py-2 font-mono text-[10px] tracking-editorial uppercase hover:bg-ink hover:text-bone transition-colors text-center">
+            View Lookbook
+          </a>
+        </div>
+      </div>
+
+      <!-- DROP 01 -->
+      <div class="relative">
+        <span class="absolute -left-[31px] sm:-left-[47px] top-1 w-3 h-3 rounded-full bg-stone border-2 border-ink"></span>
+        <div class="bg-concrete border border-ink/12 rounded-[2px] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono uppercase">
+              <span class="border border-ink/30 px-2 py-0.5 font-bold">DROP 01</span>
+              <span class="text-muted">LAUNCH DROP</span>
+              <span class="text-muted">SOLD OUT</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-semibold uppercase tracking-editorial">Genesis Crop Tops &amp; Essentials</h3>
+            <p class="text-xs sm:text-sm text-muted">The debut capsule that launched SEASONS — minimal crop tops and everyday streetwear staples.</p>
+          </div>
+          <span class="shrink-0 inline-block bg-stone text-muted px-4 py-2 font-mono text-[10px] tracking-editorial uppercase text-center">
+            Archived
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="max-w-[1600px] mx-auto px-4 sm:px-8 py-16 border-t border-ink/10">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <img src="images/SSScartoon.jpg" alt="SEASONS Illustration" class="w-full max-w-md mx-auto rounded-[2px] bg-stone object-cover" onerror="this.style.display='none';" />
+      </div>
+      <div class="space-y-4">
+        <span class="text-2xl sm:text-3xl font-semibold tracking-editorial uppercase"><u>OUR STORY</u></span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-editorial uppercase"><u>BUILT FOR EVERY SEASON</u></h2>
+        <p class="text-2xl sm:text-2xl font-semibold tracking">
+          SEASONS creates premium streetwear inspired by changing seasons, relentless work ethic, and modern everyday life. Every piece blends comfort, quality and timeless design.
+        </p>
+        <p class="text-2xl sm:text-2xl font-semibold tracking">
+          Whether it's summer essentials, autumn layers, winter warmth, or spring freshness, SEASONS is designed to fit every moment. Select your size, add to bag and order directly via WhatsApp.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-[1600px] mx-auto px-4 sm:px-8 py-16 border-t border-ink/10">
+    <div class="grid md:grid-cols-2 gap-12">
+      <div class="space-y-5">
+        <span class="text-[10px] font-mono tracking-ultra uppercase text-muted block">CONTACT SEASONS</span>
+        <h2 class="text-2xl font-semibold tracking-editorial uppercase">DIRECT ORDERS & SOCIALS</h2>
+        <p class="text-sm text-muted">List the pieces you want or checkout directly through WhatsApp.</p>
+        <div class="flex flex-wrap gap-3 pt-2 font-mono text-[11px] uppercase tracking-editorial">
+          <a href="https://wa.me/263779573033" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp">
+            <i class="fab fa-whatsapp mr-1.5 text-sm"></i> +263 77 957 3033
+          </a>
+          <a href="https://www.tiktok.com/@SEASONSclothin" target="_blank" rel="noopener noreferrer" class="social-btn social-tiktok">
+            <i class="fab fa-tiktok mr-1.5 text-sm"></i> @SEASONSclothin
+          </a>
+          <a href="https://www.instagram.com/sss_SEASONS/" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram">
+            <i class="fab fa-instagram mr-1.5 text-sm"></i> @sss_SEASONS
+          </a>
+          <a href="https://www.instagram.com/3easons_sss/" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram">
+            <i class="fab fa-instagram mr-1.5 text-sm"></i> @3easons_sss
+          </a>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); showToast('MESSAGE SENT — THANK YOU');" class="space-y-3">
+        <input type="text" placeholder="YOUR NAME" required class="field" />
+        <input type="email" placeholder="EMAIL ADDRESS" required class="field" />
+        <textarea rows="4" placeholder="MESSAGE" required class="field"></textarea>
+        <button type="submit" class="w-full bg-ink text-bone py-3 font-mono text-[11px] tracking-ultra uppercase hover:bg-onyx transition-colors cursor-pointer">
+          SEND MESSAGE
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="max-w-xl mx-auto space-y-4">
+      <span class="text-[10px] font-mono tracking-ultra uppercase text-sand block">DROP ALERTS</span>
+      <h2 class="text-2xl font-semibold tracking-editorial uppercase">Join the SEASONS Community</h2>
+      <p class="text-sm text-bone/75">Get updates on new drops and exclusive offers.</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('SUBSCRIBED — WELCOME TO SEASONS');" class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+        <input type="email" placeholder="YOUR EMAIL" required class="w-full sm:w-72 px-4 py-2.5 rounded-[2px] border border-bone/40 bg-onyx text-bone font-mono text-[11px] uppercase placeholder:text-bone/50" />
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-ink/10 bg-concrete py-10 px-4 sm:px-8">
+    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] font-mono tracking-editorial uppercase text-muted">
+      <p>© 2026 SEASONS. ALL RIGHTS RESERVED.</p>
+      <div class="flex gap-6">
+        <a href="privacy.html" class="hover:text-ink">PRIVACY</a>
+        <a href="terms.html" class="hover:text-ink">TERMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <aside id="bagDrawer" class="bag-drawer">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-ink/10">
+      <h2 class="font-mono text-xs font-bold tracking-ultra uppercase">YOUR BAG</h2>
+      <button type="button" onclick="toggleBag()" class="text-2xl leading-none hover:opacity-60 cursor-pointer">&times;</button>
+    </div>
+    <div id="bagItems" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <p class="text-center text-xs font-mono text-muted mt-16 uppercase">Your bag is empty.</p>
+    </div>
+    <div class="p-5 border-t border-ink/10 space-y-3 bg-concrete">
+      <div class="flex justify-between font-mono text-xs font-bold uppercase">
+        <span>TOTAL</span>
+        <span id="bagTotal">$0.00</span>
+      </div>
+      <input type="text" id="customer-name" placeholder="YOUR NAME" class="field" />
+      <input type="text" id="customer-phone" placeholder="PHONE NUMBER" class="field" />
+      <textarea id="customer-address" placeholder="DELIVERY ADDRESS" rows="2" class="field"></textarea>
+      <button type="button" onclick="checkoutWhatsApp()" class="w-full bg-ink text-bone py-3.5 font-mono text-[11px] font-bold tracking-ultra uppercase hover:bg-onyx transition-colors cursor-pointer">
+        CHECKOUT VIA WHATSAPP
+      </button>
+    </div>
+  </aside>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="searchModal" class="modal-overlay" onclick="if(event.target===this) toggleSearch()">
+    <div class="bg-bone w-full max-w-lg p-6 space-y-4 rounded-[2px]">
+      <div class="flex justify-between items-center">
+        <span class="font-mono text-xs font-bold tracking-ultra uppercase">SEARCH SEASONS</span>
+        <button type="button" onclick="toggleSearch()" class="text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <input type="text" id="searchInput" oninput="applyFilters()" placeholder="TYPE PRODUCT NAME..." class="field" />
+      <button type="button" onclick="toggleSearch()" class="w-full bg-ink text-bone py-2.5 font-mono text-[11px] tracking-ultra uppercase cursor-pointer">VIEW RESULTS</button>
+    </div>
+  </div>
+
+  <!-- IN-PAGE IMAGE PREVIEW MODAL -->
+  <div id="previewModal" class="modal-overlay" onclick="if(event.target===this) closePreview()">
+    <button type="button" onclick="closePreview()" class="fixed top-5 right-6 text-bone text-4xl leading-none cursor-pointer">&times;</button>
+    <img id="previewImg" src="" alt="Preview" class="max-w-[92vw] max-h-[88vh] object-contain bg-bone p-2 rounded-[2px]" />
+  </div>
+
+  <script>
+    // Hero slideshow rotation
+    const slides = document.querySelectorAll(".slides");
+    let currentSlide = 0;
+    if (slides.length > 1) {
+      setInterval(() => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add("active");
+      }, 4000);
+    }
+
+    const PRODUCTS = [
+      // SEASONS Shop Collection (12)
+      { name: "SEASONS Crop Top (V1)", desc: "Minimal everyday comfort.", price: 10, image: "images/GirlsCrops2.jpg", category: "SHOP" },
+      { name: "SEASONS Crop Top (V2)", desc: "Minimal everyday comfort.", price: 10, image: "images/GirlsCrops.jpg", category: "SHOP" },
+      { name: "OPEN GIRLS Crop Top", desc: "Minimal everyday comfort.", price: 10, image: "images/OPENgirlsCrop.jpg", category: "SHOP" },
+      { name: "SEASONS White Tees", desc: "Timeless street style.", price: 15, image: "images/BoysWhiteTees.jpg", category: "SHOP" },
+      { name: "SEASONS Black Tees", desc: "Timeless street style.", price: 15, image: "images/BoysBlackTees.jpg", category: "SHOP" },
+      { name: "GIRLS OPEN SEASON (White)", desc: "Timeless street style.", price: 15, image: "images/WhiteGirlsOPENSSS.jpg", category: "SHOP" },
+      { name: "GIRLS OPEN SEASON (Black)", desc: "Timeless street style.", price: 15, image: "images/BlackGirlsOPENSSS.jpg", category: "SHOP" },
+      { name: "BOYS OPEN SEASON (White)", desc: "Timeless street style.", price: 15, image: "images/WhiteTees.jpg", category: "SHOP" },
+      { name: "BOYS OPEN SEASON Tees", desc: "Timeless street style.", price: 15, image: "images/TeesSSS.jpg", category: "SHOP" },
+      { name: "SEASONS JERSEY", desc: "Timeless street style.", price: 15, image: "images/SSSJersey.jpg", category: "SHOP" },
+      { name: "Black Shadow Hoodie", desc: "Warm. Stylish. Premium.", price: 25, image: "images/Hoodie.jpg", category: "SHOP" },
+      { name: "BAADDAY OUTFIT", desc: "Fit for every SEASON.", price: 60, image: "images/BAADDAY.jpg", category: "SHOP" }
+    ];
+
+    const GALLERY_IMAGES = [
+      "images/customers/crops1.jpg", "images/customers/crops3.jpg", "images/customers/crops4.jpg", "images/customers/crops5.jpg",
+      "images/customers/tees/t2.jpg", "images/customers/tees/t3.jpg", "images/customers/tees/t5.jpg", "images/customers/tees/t7.jpg",
+      "images/customers/tees/t8.jpg", "images/customers/tees/t9.jpg", "images/customers/tees/t10.jpg", "images/customers/tees/t16.jpg",
+         ];
+
+    let activeFilter = "ALL";
+    let bag = JSON.parse(localStorage.getItem("SEASONSCartV2") || "[]");
+
+    function renderProducts(list) {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="image-wrap">
+            <button type="button" class="wishlist-btn" aria-label="Add to wishlist" onclick="toggleWishlist(this)">♡</button>
+            <img loading="lazy" src="${p.image}" alt="${p.name}" class="product-image" onclick="openPreview('${p.image}')" />
+          </div>
+          <div class="card-content">
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <p class="price">$${p.price.toFixed(2)}</p>
+            <div class="size-row" aria-label="Select size">
+              <button type="button" class="size-btn" data-size="XS" onclick="selectSize(this)">XS</button>
+              <button type="button" class="size-btn" data-size="S" onclick="selectSize(this)">S</button>
+              <button type="button" class="size-btn active" data-size="M" onclick="selectSize(this)">M</button>
+              <button type="button" class="size-btn" data-size="L" onclick="selectSize(this)">L</button>
+              <button type="button" class="size-btn" data-size="XL" onclick="selectSize(this)">XL</button>
+            </div>
+            <button type="button" class="add-cart" onclick="addSelectedToCart(this, '${p.name.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')">Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderGallery() {
+      document.getElementById("lookbookGrid").innerHTML = GALLERY_IMAGES.map(src =>
+        `<img loading="lazy" src="${src}" alt="SEASONS Community" onclick="openPreview('${src}')" />`
+      ).join("");
+    }
+
+    function applyFilters() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const sort = document.getElementById("sortProducts").value;
+      let filtered = PRODUCTS.filter(p =>
+        (activeFilter === "ALL" || p.category === activeFilter) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+      if (sort === "price-low") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-high") filtered.sort((a, b) => b.price - a.price);
+      if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      renderProducts(filtered);
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        applyFilters();
+      });
+    });
+    document.getElementById("sortProducts").addEventListener("change", applyFilters);
+
+    function selectSize(btn) {
+      btn.parentElement.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function toggleWishlist(btn) {
+      const liked = btn.textContent === "♥";
+      btn.textContent = liked ? "♡" : "♥";
+      showToast(liked ? "REMOVED FROM WISHLIST" : "SAVED TO WISHLIST");
+    }
+
+    function addSelectedToCart(btn, name, price, image) {
+      const activeSizeBtn = btn.parentElement.querySelector(".size-btn.active");
+      const size = activeSizeBtn ? activeSizeBtn.dataset.size : "M";
+      const key = `${name} (${size})`;
+      const existing = bag.find(item => item.key === key);
+      if (existing) existing.qty++;
+      else bag.push({ key, name, size, price, image, qty: 1 });
+      saveAndRenderBag();
+      showToast(`ADDED: ${name} [${size}]`);
+    }
+
+    function saveAndRenderBag() {
+      localStorage.setItem("SEASONSCartV2", JSON.stringify(bag));
+      const container = document.getElementById("bagItems");
+      const countEl = document.getElementById("bagCount");
+      const totalEl = document.getElementById("bagTotal");
+
+      let total = 0, count = 0;
+      bag.forEach(item => { total += item.price * item.qty; count += item.qty; });
+      countEl.textContent = `(${count})`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+
+      if (bag.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs font-mono text-muted mt-16 uppercase">Your bag is empty.</p>`;
+        return;
+      }
+
+      container.innerHTML = bag.map((item, i) => `
+        <div class="flex gap-3 pb-4 border-b border-ink/10 items-center">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-contain bg-stone p-1 rounded-[2px]" />
+          <div class="flex-1 text-xs">
+            <p class="font-bold uppercase">${item.name}</p>
+            <p class="font-mono text-[10px] text-muted">SIZE: ${item.size} • $${(item.price * item.qty).toFixed(2)}</p>
+            <div class="flex items-center gap-2 mt-2 font-mono">
+              <button type="button" onclick="changeQty(${i}, -1)" class="w-6 h-6 border border-ink/30 cursor-pointer">-</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="changeQty(${i}, 1)" class="w-6 h-6 border border-ink/30 cursor-pointer">+</button>
+              <button type="button" onclick="removeItem(${i})" class="ml-auto text-[10px] underline cursor-pointer">REMOVE</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function changeQty(i, delta) {
+      bag[i].qty += delta;
+      if (bag[i].qty <= 0) bag.splice(i, 1);
+      saveAndRenderBag();
+    }
+
+    function removeItem(i) {
+      bag.splice(i, 1);
+      saveAndRenderBag();
+    }
+
+    function toggleBag() { document.getElementById("bagDrawer").classList.toggle("active"); }
+    function toggleSearch() { document.getElementById("searchModal").classList.toggle("active"); }
+    function openPreview(src) {
+      document.getElementById("previewImg").src = src;
+      document.getElementById("previewModal").classList.add("active");
+    }
+    function closePreview() { document.getElementById("previewModal").classList.remove("active"); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "pointer-events-none");
+      setTimeout(() => t.classList.add("opacity-0", "pointer-events-none"), 2200);
+    }
+
+    function checkoutWhatsApp() {
+      if (bag.length === 0) return alert("Your bag is empty.");
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const address = document.getElementById("customer-address").value.trim();
+      let total = 0;
+      let msg = `Hello SEASONS!\n\nI'd like to place an order:\n----------------------------\n`;
+      bag.forEach(item => {
+        total += item.price * item.qty;
+        msg += `${item.qty} × ${item.name} [Size: ${item.size}] — $${(item.price * item.qty).toFixed(2)}\n`;
+      });
+      msg += `----------------------------\nTOTAL: $${total.toFixed(2)}\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+      window.open("https://wa.me/263779573033?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+      bag = [];
+      saveAndRenderBag();
+      toggleBag();
+      showToast("REDIRECTING TO WHATSAPP...");
+    }
+
+    document.getElementById("openBagBtn").addEventListener("click", toggleBag);
+    document.getElementById("openSearchBtn").addEventListener("click", toggleSearch);
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(a => {
+      a.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+    });
+
+    renderProducts(PRODUCTS);
+    renderGallery();
+    saveAndRenderBag();
+  </script>
+</body>
+</html>
