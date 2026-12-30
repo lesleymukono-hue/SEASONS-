@@ -294,17 +294,18 @@
       border-top: 1px solid rgba(17, 17, 17, .12);
     }
     .newsletter-btn {
-      padding: 11px 22px;
-      background: #F5F5F3;
-      color: #111111;
-      border: 1px solid #F5F5F3;
-      font: 700 11px 'Space Mono', monospace;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+  padding: 8px 14px;
+  background: #F5F5F3;
+  color: #111111;
+  border: 1px solid #F5F5F3;
+  font: 700 10px 'Space Mono', monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+    
     .newsletter-btn:hover {
       background: #C9B99F;
       border-color: #C9B99F;
@@ -579,10 +580,10 @@
         <span class="text-2xl sm:text-3xl font-semibold tracking-editorial uppercase"><u>OUR STORY</u></span>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-editorial uppercase"><u>BUILT FOR EVERY SEASON</u></h2>
         <p class="text-base sm:text-lg font-semibold sentancecase tracking-editorial">
-          SEASONS creates premium streetwear inspired by changing seasons, relentless work ethic and modern everyday life. Every piece blends comfort, quality and timeless design.
+          SEASONS creates premium streetwear inspired by changing seasons, relentless work ethic, and modern everyday life. Every piece blends comfort, quality and timeless design.
         </p>
         <p class="text-base sm:text-lg font-semibold sentancecase tracking-editorial">
-          Whether it's summer essentials, autumn layers, winter warmth or spring freshness, SEASONS is designed to fit every moment. Select your size, add to bag and order directly via WhatsApp.
+          Whether it's summer essentials, autumn layers, winter warmth, or spring freshness, SEASONS is designed to fit every moment. Select your size, add to bag and order directly via WhatsApp.
         </p>
       </div>
     </div>
@@ -599,6 +600,9 @@
           <a href="https://wa.me/263779573033" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp">
             <i class="fab fa-whatsapp mr-1.5 text-sm"></i> +263 77 957 3033
           </a>
+          <a href="https://whatsapp.com/channel/YOUR_CHANNEL_ID" target="_blank" rel="noopener noreferrer" class="social-btn social-whatsapp">
+  <i class="fab fa-whatsapp mr-1.5 text-sm"></i> SEASONS Channel
+</a>
           <a href="https://www.tiktok.com/@SEASONSclothin" target="_blank" rel="noopener noreferrer" class="social-btn social-tiktok">
             <i class="fab fa-tiktok mr-1.5 text-sm"></i> @SEASONSclothin
           </a>
@@ -611,14 +615,10 @@
         </div>
       </div>
 
-      <form onsubmit="event.preventDefault(); showToast('MESSAGE SENT — THANK YOU');" class="space-y-3">
-        <input type="text" placeholder="YOUR NAME" required class="field" />
-        <input type="email" placeholder="EMAIL ADDRESS" required class="field" />
-        <textarea rows="4" placeholder="MESSAGE" required class="field"></textarea>
-        <button type="submit" class="w-full bg-ink text-bone py-3 font-mono text-[11px] tracking-ultra uppercase hover:bg-onyx transition-colors cursor-pointer">
-          SEND MESSAGE
-        </button>
-      </form>
+      <form id="newsletterForm" action="https://formspree.io/f/xnpvwkno" method="POST" class="flex flex-col sm:flex-row gap-2 justify-center items-center pt-2">
+  <input type="email" name="email" placeholder="YOUR EMAIL" required class="w-full sm:w-56 px-3 py-2 rounded-[2px] border border-bone/40 bg-onyx text-bone font-mono text-[10px] uppercase placeholder:text-bone/50" />
+  <button type="submit" class="newsletter-btn">Subscribe</button>
+</form>
     </div>
   </section>
 
@@ -887,6 +887,23 @@
       a.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
     });
 
+    const newsletterForm = document.getElementById("newsletterForm");
+if (newsletterForm) {
+  newsletterForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const res = await fetch(newsletterForm.action, {
+      method: "POST",
+      body: new FormData(newsletterForm),
+      headers: { Accept: "application/json" }
+    });
+    if (res.ok) {
+      newsletterForm.reset();
+      showToast("SUBSCRIBED — WELCOME TO SEASONS");
+    } else {
+      showToast("SIGNUP FAILED — TRY AGAIN");
+    }
+  });
+}
     renderProducts(PRODUCTS);
     renderGallery();
     saveAndRenderBag();
